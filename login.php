@@ -34,19 +34,14 @@ require_once 'cabecalho.php';
 <?php } ?>
 
 <form method="post" action="login.php">
-    <p>
-        <label>Usuário:</label><br>
-        <input type="text" name="usuario" required>
-    </p>
-
-    <p>
-        <label>Senha:</label><br>
-        <input type="password" name="senha" required>
-    </p>
-
-    <p>
-        <button type="submit">Entrar</button>
-    </p>
+    <label>Usuário:</label>
+    <input type="text" name="usuario" required>
+    
+    <label>Senha:</label>
+    <input type="password" name="senha" required>
+    <br>
+    <br>
+    <button type="submit">Entrar</button>
 </form>
 
 <p>Usuário: admin</p>
