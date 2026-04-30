@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (cadastrarTransacao($nome, $valor, $tipo)) {
         $mensagem = 'Transação cadastrada com sucesso.';
+        header('Location: index.php?sucesso=1');
     } else {
         $mensagem = 'Preencha os dados corretamente.';
     }
@@ -33,7 +34,7 @@ require_once 'cabecalho.php';
 <h2>Dashboard Financeiro</h2>
 
 <?php if ($mensagem !== '') { ?>
-    <p><?php echo $mensagem; ?></p>
+<p><?php echo $mensagem; ?></p>
 <?php } ?>
 
 <h3>Resumo</h3>
@@ -79,27 +80,27 @@ require_once 'cabecalho.php';
 <h3>Últimas Transações</h3>
 
 <?php if (count($transacoes) === 0) { ?>
-    <p>Nenhuma transação cadastrada.</p>
+<p>Nenhuma transação cadastrada.</p>
 <?php } else { ?>
-    <table border="1" cellpadding="5">
-        <tr>
-            <th>Nome</th>
-            <th>Tipo</th>
-            <th>Valor</th>
-            <th>Impacto</th>
-            <th>Data</th>
-        </tr>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th>Valor</th>
+        <th>Impacto</th>
+        <th>Data</th>
+    </tr>
 
-        <?php foreach (array_reverse($transacoes) as $transacao) { ?>
-            <tr>
-                <td><?php echo $transacao['nome']; ?></td>
-                <td><?php echo $transacao['tipo_formatado']; ?></td>
-                <td><?php echo formatarMoeda($transacao['valor']); ?></td>
-                <td><?php echo obterImpactoSaldo($transacao); ?></td>
-                <td><?php echo $transacao['data']; ?></td>
-            </tr>
-        <?php } ?>
-    </table>
+    <?php foreach (array_reverse($transacoes) as $transacao) { ?>
+    <tr>
+        <td><?php echo $transacao['nome']; ?></td>
+        <td><?php echo $transacao['tipo_formatado']; ?></td>
+        <td><?php echo formatarMoeda($transacao['valor']); ?></td>
+        <td><?php echo obterImpactoSaldo($transacao); ?></td>
+        <td><?php echo $transacao['data']; ?></td>
+    </tr>
+    <?php } ?>
+</table>
 <?php } ?>
 
 <?php
